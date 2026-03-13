@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costing Report</title>
+    <!-- Google Fonts - Load this first -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- SheetJS Library -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Costing Report</h1>
+            <p>Upload your costing sheet and get a clean extracted table</p>
+        </div>
+        
+        <div class="content">
+            <div class="upload-area" id="uploadArea">
+                <i>📁</i>
+                <h3>Click to upload or drag and drop</h3>
+                <p>Supports .xlsx, .xls files</p>
+                <input type="file" id="costingSheet" accept=".xlsx,.xls">
+            </div>
+            
+            <div id="fileInfo" class="file-info" style="display: none;">
+                <i>📎</i>
+                <span id="fileName"></span>
+            </div>
+            
+            <div class="preview-table" id="previewTable" style="display: none;">
+                <div class="preview-header">
+                    Costing Details Preview
+                    <span>First 10 Items</span>
+                </div>
+                <div class="preview-grid" id="previewGrid">
+                    <!-- Will be filled dynamically with costing details -->
+                </div>
+            </div>
+            
+            <button class="button" id="processBtn" disabled>
+                <span class="emoji">⚡</span>
+                Extract & Download
+            </button>
+            
+            <div id="status" class="status"></div>
+        </div>
+        
+        <div class="footer">
+            <span class="emoji">📊</span>
+            Generates report matching template structure
+        </div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
